@@ -7,6 +7,7 @@ const decimal OpeningBalance = 15000m;
 const decimal MinWithdrawal = 100m;
 const decimal MaxWithdrawal = 5000m;
 const decimal DailyWithdrawalLimit = 10000m;
+const decimal DepositLimit = 20000m;
 
 decimal balance = OpeningBalance;
 decimal dailyWithdrawn = 0m;
@@ -142,7 +143,67 @@ while (running)
             break;
 
         case "3":
-            Console.WriteLine("Deposit Cash is not implemented yet.");
+            Console.Write("How many banknotes? ");
+            string? countInput = Console.ReadLine();
+
+            if (!int.TryParse(countInput, NumberStyles.Integer, CultureInfo.InvariantCulture, out int noteCount) || noteCount <= 0)
+            {
+                Console.WriteLine("No deposit was made.");
+                break;
+            }
+
+            decimal acceptedTotal = 0m;
+            int accepted200 = 0;
+            int accepted100 = 0;
+            bool limitReached = false;
+
+            for (int i = 1; i <= noteCount; i++)
+            {
+                if (limitReached)
+                {
+                    continue;
+                }
+
+                Console.Write($"Banknote {i}: ");
+                string? noteInput = Console.ReadLine();
+
+                if (!int.TryParse(noteInput, NumberStyles.Integer, CultureInfo.InvariantCulture, out int noteValue)
+                    || (noteValue != 100 && noteValue != 200))
+                {
+                    Console.WriteLine("Rejected banknote.");
+                    continue;
+                }
+
+                if (acceptedTotal + noteValue > DepositLimit)
+                {
+                    Console.WriteLine("Deposit limit reached. Stopping.");
+                    limitReached = true;
+                    continue;
+                }
+
+                acceptedTotal += noteValue;
+                if (noteValue == 200)
+                {
+                    accepted200++;
+                }
+                else
+                {
+                    accepted100++;
+                }
+            }
+
+            if (acceptedTotal == 0m)
+            {
+                Console.WriteLine("No deposit was made.");
+            }
+            else
+            {
+                balance += acceptedTotal;
+                totalDeposited += acceptedTotal;
+                notes200 += accepted200;
+                notes100 += accepted100;
+                Console.WriteLine($"Accepted deposit: {acceptedTotal:N2} EGP");
+            }
             break;
 
         case "4":
@@ -153,4 +214,26 @@ while (running)
             Console.WriteLine("Invalid choice. Please enter a number from 1 to 4.");
             break;
     }
-}ر
+}
+
+string balanceStatus;
+if (balance > OpeningBalance)
+{
+    balanceStatus = "Increased";
+}
+else if (balance < OpeningBalance)
+{
+    balanceStatus = "Decreased";
+}
+else
+{
+    balanceStatus = "Unchanged";
+}
+
+Console.WriteLine();
+Console.WriteLine("===== SESSION SUMMARY =====");
+Console.WriteLine($"Opening balance : {OpeningBalance:N2} EGP");
+Console.WriteLine($"Total withdrawn : {totalWithdrawn:N2} EGP");
+Console.WriteLine($"Total deposited : {totalDeposited:N2} EGP");
+Console.WriteLine($"Final balance   : {balance:N2} EGP");
+Console.WriteLine($"Balance status  : {balanceStatus}");
