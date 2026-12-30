@@ -137,7 +137,7 @@ for (int i = 0; i < trimmedName.Length; i++)
 int atIndex = email.IndexOf('@');
 string emailProvider = atIndex >= 0 ? email.Substring(atIndex + 1) : "";
 string lastFourId = nationalId.Substring(10, 4);
-string maskedId = "****" + lastFourId;
+string maskedId = "**********" + lastFourId;
 string customerRef = $"LN-{appDate:yyyyMMdd}-{lastFourId}";
 
 int ageYears = appDate.Year - dob.Year;
