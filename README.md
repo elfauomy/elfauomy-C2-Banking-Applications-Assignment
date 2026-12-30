@@ -1,5 +1,7 @@
 # Banking Applications (C# Fundamentals)
 
+Author: عمر محمد الفيومي
+
 Two C# (.NET 10) console applications built as part of the Simulation Academy .NET Diploma – Cycle 1.
 
 ## Projects
@@ -22,8 +24,5 @@ A single-application loan assessment console tool featuring:
 Make sure you have the **.NET 10 SDK** installed, then run either project from the repository root:
 
 ```bash
-# Run Bank ATM System
 dotnet run --project BankAtm/BankAtm.csproj
-
-# Run Smart Loan Management System
 dotnet run --project SmartLoanManagement/SmartLoanManagement.csproj
